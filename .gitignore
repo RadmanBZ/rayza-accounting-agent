@@ -9,3 +9,4 @@ node_modules/
 out/
 *.log
 frontend/next-env.d.ts
+*.tsbuildinfo
