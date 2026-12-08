@@ -1,0 +1,36 @@
+{"prompt": "Close November", "expected": ["create_plan", "lock_period"]}
+{"prompt": "Run the month-end close for October", "expected": ["create_plan", "get_close_checklist"]}
+{"prompt": "What's our profit this month?", "expected": ["get_profit_and_loss"]}
+{"prompt": "Show the income statement for last month", "expected": ["get_profit_and_loss"]}
+{"prompt": "How much revenue did we make in October?", "expected": ["get_profit_and_loss"]}
+{"prompt": "Show the balance sheet", "expected": ["get_balance_sheet"]}
+{"prompt": "Statement of financial position at end of November", "expected": ["get_balance_sheet"]}
+{"prompt": "Cash flow statement for the quarter", "expected": ["get_cash_flow"]}
+{"prompt": "Forecast our cash for the next 90 days", "expected": ["forecast_cash"]}
+{"prompt": "What's our runway?", "expected": ["forecast_cash"]}
+{"prompt": "Can we afford a new van for 9,800?", "expected": ["forecast_cash"]}
+{"prompt": "Should we lease or buy equipment worth 25,000?", "expected": ["forecast_cash"]}
+{"prompt": "Prepare the VAT return", "expected": ["compute_vat_return"]}
+{"prompt": "How much VAT do we owe this quarter?", "expected": ["compute_vat_return"]}
+{"prompt": "How does reverse charge VAT work?", "expected": ["search_knowledge"]}
+{"prompt": "What is the VAT registration threshold?", "expected": ["search_knowledge"]}
+{"prompt": "Explain IFRS 16 for leases", "expected": ["search_knowledge"]}
+{"prompt": "What is the treatment of prepayments under IFRS?", "expected": ["search_knowledge"]}
+{"prompt": "Any duplicate bills?", "expected": ["detect_anomalies"]}
+{"prompt": "Scan for suspicious transactions", "expected": ["detect_anomalies"]}
+{"prompt": "Reconcile the bank account", "expected": ["categorise_bank_transactions"]}
+{"prompt": "Categorise the new bank lines", "expected": ["categorise_bank_transactions"]}
+{"prompt": "Remind customers with overdue invoices", "expected": ["list_invoices"]}
+{"prompt": "Which invoices are overdue?", "expected": ["list_invoices"]}
+{"prompt": "Accrue 412.8 for electricity", "expected": ["post_journal_entry"]}
+{"prompt": "Post an accrual of 1,500 for the audit fee", "expected": ["post_journal_entry"]}
+{"prompt": "Preview payroll", "expected": ["preview_payroll"]}
+{"prompt": "Run payroll for November", "expected": ["run_payroll"]}
+{"prompt": "What are the SPF contribution rates?", "expected": ["search_knowledge"]}
+{"prompt": "Run depreciation for November", "expected": ["run_depreciation"]}
+{"prompt": "Show the trial balance", "expected": ["get_trial_balance"]}
+{"prompt": "Budget vs actual this year", "expected": ["budget_vs_actual"]}
+{"prompt": "Who owes us the most?", "expected": ["get_aging"]}
+{"prompt": "Receivables aging", "expected": ["get_aging"]}
+{"prompt": "What do we owe suppliers? payables", "expected": ["get_aging"]}
+{"prompt": "Remember: always use a firm tone after 45 days", "expected": ["remember_fact"]}

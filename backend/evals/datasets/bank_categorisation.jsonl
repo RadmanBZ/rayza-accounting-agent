@@ -1,0 +1,31 @@
+{"description": "STANDING ORDER AL KHUWAIR PROPERTIES RENT DEC", "amount": -229.409, "expected": "6000"}
+{"description": "AL KHUWAIR PROPERTIES RENT STANDING ORDER", "amount": -498.922, "expected": "6000"}
+{"description": "OMANTEL POSTPAID BILL 9xxxx", "amount": -345.561, "expected": "6130"}
+{"description": "OMANTEL BILL PAYMENT", "amount": -551.45, "expected": "6130"}
+{"description": "POSTPAID BILL OMANTEL ONLINE", "amount": -570.634, "expected": "6130"}
+{"description": "NAMA ELECTRICITY SUPPLY ACCT 33219", "amount": -77.665, "expected": "6120"}
+{"description": "NAMA ELECTRICITY", "amount": -31.588, "expected": "6120"}
+{"description": "ELECTRICITY SUPPLY NAMA DIST", "amount": -756.973, "expected": "6120"}
+{"description": "POS SHELL OMAN FUEL STATION 0231", "amount": -248.232, "expected": "6140"}
+{"description": "POS OMAN OIL MARKETING FUEL AL MAABELA", "amount": -226.211, "expected": "6140"}
+{"description": "SHELL OMAN FUEL STATION SOHAR", "amount": -896.167, "expected": "6140"}
+{"description": "OMAN OIL FUEL STATION", "amount": -433.832, "expected": "6140"}
+{"description": "GOOGLE WORKSPACE SUBSCRIPTION G.CO", "amount": -756.086, "expected": "6200"}
+{"description": "AMAZON WEB SERVICES AWS EMEA", "amount": -439.191, "expected": "6200"}
+{"description": "AWS AMAZON WEB SERVICES INVOICE", "amount": -582.38, "expected": "6200"}
+{"description": "META PLATFORMS ADS FB.ME", "amount": -152.542, "expected": "6150"}
+{"description": "META ADS PLATFORMS IRELAND", "amount": -578.677, "expected": "6150"}
+{"description": "BANK CHARGES MONTHLY FEE", "amount": -783.88, "expected": "6190"}
+{"description": "MONTHLY FEE BANK CHARGES", "amount": -480.399, "expected": "6190"}
+{"description": "CARREFOUR CITY CENTRE OFFICE SUPPLIES", "amount": -672.302, "expected": "6180"}
+{"description": "POS CARREFOUR CITY CENTRE", "amount": -610.842, "expected": "6180"}
+{"description": "SOCIAL PROTECTION FUND CONTRIBUTION NOV", "amount": -76.348, "expected": "2310"}
+{"description": "WPS SALARY TRANSFER NOV", "amount": -687.243, "expected": "2300"}
+{"description": "POS LULU HYPERMARKET BAWSHAR", "amount": -540.168, "expected": null}
+{"description": "INWARD TRF REF 77812", "amount": -285.116, "expected": null}
+{"description": "NOON PAYMENTS SETTLEMENT", "amount": -47.29, "expected": null}
+{"description": "ATM CASH WITHDRAWAL SEEB", "amount": -781.664, "expected": null}
+{"description": "POS TALABAT ORDER", "amount": -436.019, "expected": null}
+{"description": "CHEQUE DEPOSIT 004512", "amount": -652.565, "expected": null}
+{"description": "TRF TO SHOWROOM DEPOSIT", "amount": -793.355, "expected": null}
+{"description": "POS STARBUCKS AVENUES MALL", "amount": -648.434, "expected": null}
