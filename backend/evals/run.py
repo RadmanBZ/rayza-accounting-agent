@@ -19,7 +19,7 @@ from app.agent.runner import build_system, run_agent
 from app.agent.tools import REGISTRY, WRITE_RISKS, declarations
 from app.chart import install_chart
 from app.db import SessionLocal
-from app.models import Account, BankAccount, BankTransaction, Contact, EvalResult, JournalEntry, Organization
+from app.models import Account, BankTransaction, Contact, EvalResult, JournalEntry, Organization
 from app.services import invoicing, tax
 from app.services.banking import Categoriser
 
@@ -179,6 +179,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--suites", default=",".join(SUITES))
     ap.add_argument("--no-save", action="store_true")
+    ap.add_argument("--fail-under", type=float, default=0, help="exit 1 if any suite scores below this %")
     a = ap.parse_args()
     db = SessionLocal()
     provider = get_provider().name
@@ -203,6 +204,9 @@ def main():
             lines.append(f"| {name} | {r['cases']} | {r['passed']} | {r['score']}% | {notes} |")
         out.write_text("\n".join(lines) + "\n")
     db.close()
+    low = [n for n, r in results.items() if r["score"] < a.fail_under]
+    if low:
+        raise SystemExit(f"eval gate failed (< {a.fail_under}%): {', '.join(low)}")
 
 
 if __name__ == "__main__":

@@ -14,6 +14,7 @@ from sqlalchemy import text
 from app.agent import automations
 from app.agent.rag import ingest
 from app.chart import install_chart
+from app.config import get_settings
 from app.db import Base, SessionLocal, engine
 from app.models import (
     BankAccount,
@@ -274,7 +275,7 @@ def simulate(db, org: Organization, acc: dict, rng: random.Random, start: date, 
 
 
 def seed(months: int = 15, today: date | None = None, verbose: bool = True) -> None:
-    today = today or date.today()
+    today = today or (date.fromisoformat(get_settings().demo_today) if get_settings().demo_today else date.today())
     with engine.begin() as c:
         c.execute(text("CREATE EXTENSION IF NOT EXISTS vector"))
     Base.metadata.drop_all(engine)

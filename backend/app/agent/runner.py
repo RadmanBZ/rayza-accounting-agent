@@ -218,6 +218,12 @@ def _detail(name: str, args) -> str:
         return ", ".join(args.invoice_numbers) + f" ({args.tone})"
     if name == "create_invoice":
         return "; ".join(f"{ln.description} {ln.quantity:g} × {ln.unit_price:,.3f} [{ln.tax_code}]" for ln in args.lines)
+    if name == "void_invoice":
+        return f"Reason: {args.reason}"
+    if name == "match_bank_transactions":
+        return f"{len(args.bank_transaction_ids)} bank lines with ≥90% confidence (rules, payee history, invoice matches)"
+    if name in ("run_depreciation", "run_payroll", "lock_period"):
+        return f"Period {args.year}-{args.month:02d}" if args.year and args.month else "Current period"
     return json.dumps(args.model_dump(mode="json"))[:300]
 
 

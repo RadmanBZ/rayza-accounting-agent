@@ -477,7 +477,7 @@ class VoidArgs(BaseModel):
 
 
 @tool("void_invoice", "Void an unpaid invoice or bill (e.g. a duplicate) by reversing its entry.", VoidArgs,
-      risk="medium", summarize=lambda a: (f"Void {a.invoice_number}: {a.reason}", Decimal(0)))
+      risk="medium", summarize=lambda a: (f"Void bill {a.invoice_number}", Decimal(0)))
 def void(ctx: Ctx, a: VoidArgs) -> dict:
     inv = ctx.db.scalar(select(Invoice).where(Invoice.org_id == ctx.org.id, Invoice.number == a.invoice_number))
     if not inv:
