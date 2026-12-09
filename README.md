@@ -42,6 +42,7 @@ every write becomes a proposal that is dry-run against the ledger first and then
 | **Reports** | P&L, balance sheet, indirect cash flow, trial balance, general ledger, aging, group consolidation across entities |
 | **Close** | Month-end checklist computed from the books, agent-run close, period lock |
 | **Control** | Roles (owner, approver, accountant, viewer), hash-chained audit log with a verifier, multi-entity switcher |
+| **Languages** | English and Persian (فارسی) with a full right-to-left layout on laptop and mobile, Vazirmatn font, one-tap EN / فا switch that remembers your choice |
 
 ## The agent
 
@@ -124,6 +125,9 @@ Design notes:
 - **Immutability.** Posted entries are reversed, never edited. Locked periods reject postings at the service layer.
 - **Entity scope.** Every request carries `X-Org-Id`; membership and role are checked once in a dependency.
 - **The agent calls the same services as the UI**, so there is one set of business rules, not two.
+- **i18n without a framework.** English strings are the keys (`t('Invoices')`), Persian lives in one dictionary
+  (`frontend/src/lib/fa.ts`), layout uses logical Tailwind utilities (`ms-*`, `start-*`, `text-end`) so it mirrors in RTL.
+  Numbers stay Western in both languages and are bidi-isolated so amounts, dates and references never flip.
 
 ## Run it
 

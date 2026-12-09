@@ -1,5 +1,6 @@
 'use client';
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, ComposedChart, Line, ReferenceLine, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
+import { dateLocale, t, tr } from '@/lib/i18n';
 import { compact, dayShort, omr } from '@/lib/format';
 
 const axis = { fontSize: 11, fill: '#94a3b8' };
@@ -12,7 +13,7 @@ function Tip({ active, payload, label, fmt }: any) {
       {payload.filter((p: any) => p.value != null && p.dataKey !== 'band').map((p: any) => (
         <div key={p.dataKey} className="num flex items-center gap-2">
           <span className="h-2 w-2 rounded-full" style={{ background: p.color }} />
-          {p.name}: <b className="font-semibold">{omr(p.value)}</b>
+          {tr(p.name)}: <b className="font-semibold">{omr(p.value)}</b>
         </div>
       ))}
     </div>
@@ -38,12 +39,12 @@ export function CashForecastChart({ history, forecast, buffer, height = 240 }: {
           </linearGradient>
         </defs>
         <CartesianGrid stroke="#eef1f7" vertical={false} />
-        <XAxis dataKey="date" tick={axis} tickFormatter={(d) => new Date(d).toLocaleDateString('en-GB', { day: '2-digit', month: 'short' })} axisLine={false} tickLine={false} minTickGap={40} />
+        <XAxis dataKey="date" tick={axis} tickFormatter={(d) => new Date(d).toLocaleDateString(dateLocale(), { day: '2-digit', month: 'short' })} axisLine={false} tickLine={false} minTickGap={40} />
         <YAxis tick={axis} tickFormatter={compact} axisLine={false} tickLine={false} width={50} />
         <Tooltip content={<Tip fmt={dayShort} />} />
-        <Area dataKey="band" stroke="none" fill="#6e93ff" fillOpacity={0.14} name="Range" isAnimationActive />
-        <Area dataKey="actual" stroke="#2f5bea" strokeWidth={2.6} fill="url(#gActual)" name="Actual" dot={false} animationDuration={900} />
-        <Line dataKey="forecast" stroke="#6e93ff" strokeWidth={2.2} strokeDasharray="6 5" dot={false} name="Forecast" animationDuration={1200} />
+        <Area dataKey="band" stroke="none" fill="#6e93ff" fillOpacity={0.14} name={t('Range')} isAnimationActive />
+        <Area dataKey="actual" stroke="#2f5bea" strokeWidth={2.6} fill="url(#gActual)" name={t('Actual')} dot={false} animationDuration={900} />
+        <Line dataKey="forecast" stroke="#6e93ff" strokeWidth={2.2} strokeDasharray="6 5" dot={false} name={t('Forecast')} animationDuration={1200} />
         <ReferenceLine y={buffer} stroke="#d94848" strokeDasharray="4 4" />
         {today && <ReferenceLine x={today.date} stroke="#cbd5e1" strokeDasharray="2 3" />}
       </ComposedChart>
@@ -56,11 +57,11 @@ export function TrendBars({ data, height = 220 }: { data: any[]; height?: number
     <ResponsiveContainer width="100%" height={height}>
       <BarChart data={data} margin={{ top: 8, right: 0, left: -8, bottom: 0 }} barGap={3}>
         <CartesianGrid stroke="#eef1f7" vertical={false} />
-        <XAxis dataKey="month" tick={axis} axisLine={false} tickLine={false} tickFormatter={(m) => new Date(m + '-01').toLocaleDateString('en-GB', { month: 'short' })} />
+        <XAxis dataKey="month" tick={axis} axisLine={false} tickLine={false} tickFormatter={(m) => new Date(m + '-01').toLocaleDateString(dateLocale(), { month: 'short' })} />
         <YAxis tick={axis} tickFormatter={compact} axisLine={false} tickLine={false} width={50} />
         <Tooltip content={<Tip />} cursor={{ fill: '#f1f4fa' }} />
-        <Bar dataKey="income" name="Income" fill="#2f5bea" radius={[6, 6, 0, 0]} maxBarSize={18} />
-        <Bar dataKey="expense" name="Expenses" fill="#c7d4fb" radius={[6, 6, 0, 0]} maxBarSize={18} />
+        <Bar dataKey="income" name={t('Income')} fill="#2f5bea" radius={[6, 6, 0, 0]} maxBarSize={18} />
+        <Bar dataKey="expense" name={t('Expenses')} fill="#c7d4fb" radius={[6, 6, 0, 0]} maxBarSize={18} />
       </BarChart>
     </ResponsiveContainer>
   );
@@ -94,7 +95,7 @@ export function StackBars({ data, keys, height = 200 }: { data: any[]; keys: { k
         <XAxis dataKey="label" tick={axis} axisLine={false} tickLine={false} />
         <YAxis tick={axis} tickFormatter={compact} axisLine={false} tickLine={false} width={50} />
         <Tooltip content={<Tip />} cursor={{ fill: '#f1f4fa' }} />
-        {keys.map((k) => <Bar key={k.key} dataKey={k.key} name={k.label} fill={k.color} radius={[5, 5, 0, 0]} maxBarSize={22} />)}
+        {keys.map((k) => <Bar key={k.key} dataKey={k.key} name={tr(k.label)} fill={k.color} radius={[5, 5, 0, 0]} maxBarSize={22} />)}
       </BarChart>
     </ResponsiveContainer>
   );
@@ -118,11 +119,11 @@ export function AgingBars({ buckets }: { buckets: { label: string; amount: numbe
     <div className="space-y-2.5">
       {buckets.map((b) => (
         <div key={b.key} className="flex items-center gap-3 text-xs">
-          <span className="w-14 text-muted">{b.label}</span>
+          <span className="w-14 text-muted">{tr(b.label)}</span>
           <div className="h-3.5 flex-1 overflow-hidden rounded-md bg-slate-100">
             <div className="h-full rounded-md transition-all duration-700" style={{ width: `${(b.amount / max) * 100}%`, background: colors[b.key] }} />
           </div>
-          <span className="num w-16 text-right font-semibold">{compact(b.amount)}</span>
+          <span className="num w-16 text-end font-semibold">{compact(b.amount)}</span>
         </div>
       ))}
     </div>

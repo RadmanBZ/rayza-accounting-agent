@@ -2,6 +2,7 @@
 import { QueryClient, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
 import { BASE_PATH, IS_DEMO, READ_ONLY_MSG, demoApi } from './demo';
+import { tr } from './i18n';
 
 export const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 30_000, refetchOnWindowFocus: false, retry: 1 } },
@@ -61,7 +62,7 @@ export function useAction<TBody = any, TRes = any>(
       if (success) toast.success(typeof success === 'function' ? success(r) : success);
       if (invalidate) qc.invalidateQueries();
     },
-    onError: (e: Error) => (IS_DEMO && e.message === READ_ONLY_MSG ? toast.info(e.message) : toast.error(e.message)),
+    onError: (e: Error) => (IS_DEMO && e.message === READ_ONLY_MSG ? toast.info(tr(e.message)) : toast.error(tr(e.message))),
   });
 }
 

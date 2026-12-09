@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { Loader2, X } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { cn, omr } from '@/lib/format';
+import { t, tr } from '@/lib/i18n';
 
 export function Card({ className, children, ...rest }: React.HTMLAttributes<HTMLDivElement>) {
   return (
@@ -19,7 +20,7 @@ export function CardHead({ title, sub, right }: { title: ReactNode; sub?: ReactN
         <h3 className="text-[14.5px] font-semibold tracking-tight">{title}</h3>
         {sub && <p className="mt-0.5 text-xs text-muted">{sub}</p>}
       </div>
-      {right && <div className="ml-auto flex shrink-0 items-center gap-2">{right}</div>}
+      {right && <div className="ms-auto flex shrink-0 items-center gap-2">{right}</div>}
     </div>
   );
 }
@@ -50,7 +51,7 @@ export const statusTone: Record<string, Tone> = {
 };
 
 export function Status({ value }: { value: string }) {
-  return <Badge tone={statusTone[value] ?? 'gray'}>{value.replace(/_/g, ' ')}</Badge>;
+  return <Badge tone={statusTone[value] ?? 'gray'}>{tr(value.replace(/_/g, ' '))}</Badge>;
 }
 
 export function Button({
@@ -98,7 +99,7 @@ export function PageHeader({ title, sub, actions }: { title: string; sub?: React
         <h1 className="text-[22px] font-semibold tracking-tight md:text-2xl">{title}</h1>
         {sub && <p className="mt-0.5 text-[13px] text-muted">{sub}</p>}
       </div>
-      {actions && <div className="ml-auto flex flex-wrap gap-2">{actions}</div>}
+      {actions && <div className="ms-auto flex flex-wrap gap-2">{actions}</div>}
     </div>
   );
 }
@@ -116,8 +117,8 @@ export function Tabs<T extends string>({ value, onChange, items }: { value: T; o
             <motion.span layoutId={`tab-${items.map((i) => i.value).join()}`} className="absolute inset-0 rounded-lg bg-white shadow-sm" transition={{ type: 'spring', duration: 0.35, bounce: 0.15 }} />
           )}
           <span className="relative">
-            {it.label}
-            {it.count != null && <span className="ml-1.5 rounded-full bg-slate-200 px-1.5 text-[10.5px]">{it.count}</span>}
+            {tr(it.label)}
+            {it.count != null && <span className="ms-1.5 rounded-full bg-slate-200 px-1.5 text-[10.5px]">{it.count}</span>}
           </span>
         </button>
       ))}
@@ -128,7 +129,7 @@ export function Tabs<T extends string>({ value, onChange, items }: { value: T; o
 export function Money({ value, className, currency }: { value: number; className?: string; currency?: string }) {
   return (
     <span className={cn('num whitespace-nowrap', value < 0 && 'text-bad', className)}>
-      {currency && <span className="mr-1 text-[0.8em] font-medium text-muted">{currency}</span>}
+      {currency && <span className="me-1 text-[0.8em] font-medium text-muted">{currency}</span>}
       {value < 0 ? `(${omr(-value)})` : omr(value)}
     </span>
   );
@@ -157,7 +158,7 @@ export function Sheet({ open, onClose, title, children, wide }: { open: boolean;
           >
             <div className="mb-4 flex items-center">
               <h3 className="text-lg font-semibold tracking-tight">{title}</h3>
-              <button onClick={onClose} className="ml-auto grid h-8 w-8 place-items-center rounded-lg hover:bg-slate-100" aria-label="Close"><X className="h-4 w-4" /></button>
+              <button onClick={onClose} className="ms-auto grid h-8 w-8 place-items-center rounded-lg hover:bg-slate-100" aria-label={t('Close')}><X className="h-4 w-4" /></button>
             </div>
             {children}
           </motion.div>
@@ -196,18 +197,18 @@ export function Rise({ children, className }: { children: ReactNode; className?:
 
 export type Col<T> = { key: string; label: string; render: (r: T) => ReactNode; align?: 'right'; hideMobile?: boolean; className?: string };
 
-export function DataTable<T>({ rows, cols, onRow, mobile, empty = 'Nothing here yet', dense }: {
+export function DataTable<T>({ rows, cols, onRow, mobile, empty, dense }: {
   rows: T[]; cols: Col<T>[]; onRow?: (r: T) => void; mobile?: (r: T) => ReactNode; empty?: string; dense?: boolean;
 }) {
-  if (!rows.length) return <Empty title={empty} />;
+  if (!rows.length) return <Empty title={empty ?? t('Nothing here yet')} />;
   return (
     <>
       <div className={cn('scroll-thin overflow-x-auto', mobile && 'hidden md:block')}>
         <table className="w-full text-[13px]">
           <thead>
-            <tr className="border-b border-line text-left text-[11px] font-semibold uppercase tracking-wider text-muted">
+            <tr className="border-b border-line text-start text-[11px] font-semibold uppercase tracking-wider text-muted">
               {cols.map((c) => (
-                <th key={c.key} className={cn('whitespace-nowrap px-3 py-2.5 font-semibold', c.align === 'right' && 'text-right', c.className)}>{c.label}</th>
+                <th key={c.key} className={cn('whitespace-nowrap px-3 py-2.5 font-semibold', c.align === 'right' && 'text-end', c.className)}>{tr(c.label)}</th>
               ))}
             </tr>
           </thead>
@@ -215,7 +216,7 @@ export function DataTable<T>({ rows, cols, onRow, mobile, empty = 'Nothing here 
             {rows.map((r, i) => (
               <tr key={i} onClick={() => onRow?.(r)} className={cn('border-b border-line/70 last:border-0 transition', onRow && 'cursor-pointer hover:bg-slate-50/80')}>
                 {cols.map((c) => (
-                  <td key={c.key} className={cn('whitespace-nowrap px-3', dense ? 'py-2' : 'py-3', c.align === 'right' && 'num text-right', c.className)}>{c.render(r)}</td>
+                  <td key={c.key} className={cn('whitespace-nowrap px-3', dense ? 'py-2' : 'py-3', c.align === 'right' && 'num text-end', c.className)}>{c.render(r)}</td>
                 ))}
               </tr>
             ))}
@@ -243,7 +244,7 @@ export function Kpi({ label, value, currency = 'OMR', delta, deltaTone, note, ic
         {label}
       </div>
       <div className="num mt-2 text-lg font-semibold tracking-tight md:text-[24px]">
-        <span className="mr-1 text-[12px] font-medium text-muted md:text-[13px]">{currency}</span>
+        <span className="me-1 text-[12px] font-medium text-muted md:text-[13px]">{currency}</span>
         {omr(value)}
       </div>
       <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
