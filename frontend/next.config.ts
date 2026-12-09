@@ -2,6 +2,8 @@ import type { NextConfig } from 'next';
 
 const API_URL = process.env.API_URL ?? 'http://localhost:8000';
 const isDev = process.env.NODE_ENV !== 'production';
+/** Static live demo for GitHub Pages: no server, API answered from a recorded snapshot (src/lib/demo.ts). */
+const isDemo = process.env.NEXT_PUBLIC_DEMO === '1';
 
 /**
  * The browser only ever talks to this origin. `/api/*` is proxied to the FastAPI service, so the
@@ -30,6 +32,13 @@ const securityHeaders = [
   { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
 ];
 
+const demo: NextConfig = {
+  output: 'export',
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
+  trailingSlash: true,
+  images: { unoptimized: true },
+};
+
 const config: NextConfig = {
   output: 'standalone',
   reactStrictMode: true,
@@ -45,4 +54,6 @@ const config: NextConfig = {
   },
 };
 
-export default config;
+export default isDemo
+  ? { ...config, ...demo, headers: undefined, rewrites: undefined }
+  : config;

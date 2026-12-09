@@ -3,6 +3,7 @@ import { motion } from 'motion/react';
 import { ArrowRight, BadgePercent, CheckCircle2, ShieldCheck, Sparkles } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
+import { DemoBanner } from '@/components/demo-banner';
 import { Logo } from '@/components/shell';
 import { Button, inputCls } from '@/components/ui';
 import { api } from '@/lib/api';
@@ -28,6 +29,8 @@ export default function Login() {
     }
   }
   return (
+    <>
+    <DemoBanner />
     <div className="grid min-h-screen lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
       <div className="relative hidden overflow-hidden bg-navy-900 p-12 text-white lg:flex lg:flex-col">
         <div className="absolute -right-32 -top-32 h-[480px] w-[480px] rounded-full bg-[radial-gradient(circle,rgba(110,147,255,.35),transparent_65%)]" />
@@ -60,5 +63,6 @@ export default function Login() {
         </motion.form>
       </div>
     </div>
+    </>
   );
 }

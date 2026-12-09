@@ -1,6 +1,7 @@
 'use client';
 import { QueryClient, useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { toast } from 'sonner';
+import { BASE_PATH, IS_DEMO, READ_ONLY_MSG, demoApi } from './demo';
 
 export const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 30_000, refetchOnWindowFocus: false, retry: 1 } },
@@ -24,6 +25,7 @@ export class ApiError extends Error {
 }
 
 export async function api<T = any>(path: string, init: RequestInit = {}): Promise<T> {
+  if (IS_DEMO) return demoApi(path, init, getOrg());
   const headers: Record<string, string> = { ...(init.headers as Record<string, string>) };
   const token = getToken();
   if (token) headers.Authorization = `Bearer ${token}`;
@@ -35,7 +37,7 @@ export async function api<T = any>(path: string, init: RequestInit = {}): Promis
     localStorage.removeItem('rayza.token');
     // Full reload on an expired session clears every cached query.
     // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-    window.location.assign('/login');
+    window.location.assign(`${BASE_PATH}/login`);
   }
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
@@ -59,7 +61,7 @@ export function useAction<TBody = any, TRes = any>(
       if (success) toast.success(typeof success === 'function' ? success(r) : success);
       if (invalidate) qc.invalidateQueries();
     },
-    onError: (e: Error) => toast.error(e.message),
+    onError: (e: Error) => (IS_DEMO && e.message === READ_ONLY_MSG ? toast.info(e.message) : toast.error(e.message)),
   });
 }
 

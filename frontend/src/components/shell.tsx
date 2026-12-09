@@ -5,6 +5,7 @@ import { ChevronsUpDown, Grid3x3, Home, Landmark, LogOut, Search, Sparkles, Chec
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { type ReactNode, useEffect, useState } from 'react';
+import { DemoBanner } from './demo-banner';
 import { getOrg, setOrg, useApi } from '@/lib/api';
 import { cn } from '@/lib/format';
 import { ALL, NAV } from './nav';
@@ -230,6 +231,7 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <div className="min-h-screen">
       <Sidebar me={me} />
+      <DemoBanner className="lg:ml-[248px]" />
       <header className="sticky top-0 z-20 flex items-center gap-3 border-b border-line/0 bg-canvas/85 px-4 py-3 backdrop-blur-xl lg:ml-[248px] lg:px-8">
         <div className="flex items-center gap-2.5 lg:hidden">
           <Logo size={28} />
