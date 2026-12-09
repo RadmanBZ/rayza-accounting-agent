@@ -4,6 +4,8 @@
 
 **An AI accounting agent that runs the books end to end: ledger, VAT, payroll, banking, close and reporting, with a human approving every write.**
 
+[![Live demo](https://img.shields.io/badge/%E2%96%B6%20Live%20demo-open%20in%20browser-2f5bea?style=for-the-badge)](https://radmanbz.github.io/rayza-accounting-agent/)
+
 [![CI](https://github.com/RadmanBZ/rayza-accounting-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/RadmanBZ/rayza-accounting-agent/actions/workflows/ci.yml)
 ![Python](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-009688?logo=fastapi&logoColor=white)
@@ -22,7 +24,10 @@ sits an agent that can read all of it through 28 typed tools, plan multi-step wo
 grounded in the numbers and the rules, and propose changes. **The agent never writes to the books on its own**:
 every write becomes a proposal that is dry-run against the ledger first and then waits for a person to approve it.
 
-> Not hosted. Runs locally with `docker compose up` in a few minutes, with or without an LLM key.
+> **[Live demo](https://radmanbz.github.io/rayza-accounting-agent/)** on GitHub Pages: the real dashboard as a static build, reading a
+> read-only snapshot recorded from the real API (3 entities, 15 months of books). The assistant replays recorded agent runs for its
+> suggested prompts and writes show a notice instead of posting. For the full product, run it locally with `docker compose up`
+> in a few minutes, with or without an LLM key. See [How the live demo works](#how-the-live-demo-works).
 
 ## What it does
 
@@ -145,6 +150,21 @@ cd ../frontend && pnpm install && pnpm dev    # http://localhost:3000
 
 Tests: `createdb rayza_test && pytest -q` (32 tests against real Postgres). Evals: `python -m evals.run`.
 </details>
+
+## How the live demo works
+
+The [live demo](https://radmanbz.github.io/rayza-accounting-agent/) is free to host because it has no server.
+`NEXT_PUBLIC_DEMO=1` exports the Next.js dashboard as static files, and `api()` answers each request from a
+snapshot of about 1,300 real API responses across the three entities (`src/lib/demo.ts`):
+
+- reads come from the snapshot, with the closest recorded variant used for filters that were not captured;
+- the assistant replays the agent's recorded runs (plan, tool calls, approvals) for its suggested prompts;
+- writes are refused with a clear read-only notice instead of pretending to post.
+
+Nothing about the product code is forked for the demo: the same UI is built with a demo flag, and a small
+adapter at the API boundary answers from the snapshot. To refresh it, run the stack locally with the seed and
+`cd frontend && pnpm demo:record`, which signs in, crawls every page, tab and linked record in a real browser and writes
+`frontend/public/demo-data`. The [Live demo workflow](.github/workflows/pages.yml) builds and deploys it on every push to `main`.
 
 ## Project layout
 
