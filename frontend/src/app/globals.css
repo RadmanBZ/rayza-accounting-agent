@@ -56,3 +56,6 @@ html[dir='rtl'] .recharts-surface { direction: ltr; }
 /* Numbers, codes and amounts never get reordered by the bidi algorithm. */
 html[dir='rtl'] .num, html[dir='rtl'] .tabular-nums, html[dir='rtl'] .font-mono, html[dir='rtl'] code, html[dir='rtl'] kbd { unicode-bidi: isolate; }
 html[dir='rtl'] span.num, html[dir='rtl'] span.tabular-nums { direction: ltr; }
+/* Truncated Latin data (names, numbers) keeps its own direction, so the ellipsis lands at its end. */
+html[dir='rtl'] .truncate:not(.text-center):not(.text-end) { unicode-bidi: plaintext; text-align: right; }
+html[dir='rtl'] pre { direction: ltr; text-align: left; }
